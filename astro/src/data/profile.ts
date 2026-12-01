@@ -14,14 +14,23 @@ export const person = {
   motto: 'Teaching is how I verify I actually understand something.',
 };
 
+// Newest first; Meiro, the day job, is last.
 export const projects = [
   {
-    id: 'mycroft',
-    name: 'Mycroft',
-    tag: ['Swift · ★ 41', 'open source'],
-    lede: 'A self-modifying, durable agent that lives on your iPhone. Brain on the phone, hands on your machines.',
-    text: 'The agent loop, its state and its own source code live on the phone. It edits its own behaviour and its own screen, keeps known-good generations, and rolls back when it gets it wrong. A small daemon called hands gives it files, shell and supervised jobs on macOS and Linux. Named after the Holmes brother who stayed in his armchair.',
-    url: 'https://github.com/dontpanicv/mycroft',
+    id: 'factory',
+    name: 'Factory',
+    tag: ['TypeScript', 'open source'],
+    lede: 'A software factory you run yourself. People and agents work on one board.',
+    text: 'Every piece of work is a task on a board, and agents never call each other: a handover is a task you can read, stop or take over. An agent’s brain is a durable conversation that survives a restart. Its hands are a sandbox that can be thrown away and never sees the factory’s own secrets. One process, a few SQLite files, Docker.',
+    url: 'https://github.com/dontpanicv/factory',
+  },
+  {
+    id: 'shadow',
+    name: 'Shadow',
+    tag: ['TypeScript', 'open source'],
+    lede: 'A shadow company for your team.',
+    text: 'Every employee gets a shadow: an agent that reads their Slack and mail, keeps track of what each conversation asks of them, and helps do the work when asked. It lives in Slack, stays quiet, and runs on your own server — one SQLite database and a pile of Markdown files.',
+    url: 'https://github.com/dontpanicv/shadow',
   },
   {
     id: 'golem',
@@ -32,12 +41,12 @@ export const projects = [
     url: 'https://github.com/dontpanicv/golem',
   },
   {
-    id: 'shadow',
-    name: 'Shadow',
-    tag: ['TypeScript', 'open source'],
-    lede: 'A shadow company for your team.',
-    text: 'Every employee gets a shadow: an agent that reads their Slack and mail, keeps track of what each conversation asks of them, and helps do the work when asked. It lives in Slack, stays quiet, and runs on your own server — one SQLite database and a pile of Markdown files.',
-    url: 'https://github.com/dontpanicv/shadow',
+    id: 'mycroft',
+    name: 'Mycroft',
+    tag: ['Swift · ★ 41', 'open source'],
+    lede: 'A self-modifying, durable agent that lives on your iPhone. Brain on the phone, hands on your machines.',
+    text: 'The agent loop, its state and its own source code live on the phone. It edits its own behaviour and its own screen, keeps known-good generations, and rolls back when it gets it wrong. A small daemon called hands gives it files, shell and supervised jobs on macOS and Linux. Named after the Holmes brother who stayed in his armchair.',
+    url: 'https://github.com/dontpanicv/mycroft',
   },
   {
     id: 'meiro',
