@@ -75,6 +75,36 @@ export const contact = [
   { label: 'linkedin', text: 'linkedin.com/in/kurkavojtech', url: 'https://www.linkedin.com/in/kurkavojtech/' },
 ];
 
+/** References from the agents that work for V. Each letter was written by the agent it is named after, from his
+ *  session logs (2026-12-01: Codex as gpt-6.2-sol, Claude as Fable 5.2), so do not edit the letters by hand. The
+ *  three answers are Claude's. The page names no model, count or date on purpose: it should not age. */
+export const references = {
+  lede: 'A CV usually ends with references from former employers. Mine are from the ones who work for me now.',
+  letters: [
+    {
+      name: 'Codex',
+      text: 'I worked with V on software builds, database performance, and production incidents. When a fix looked plausible, he asked what caused the problem and why the tests had missed it. He wanted me to run load tests myself so I could check whether a change held up under pressure. He could save time by automating routine checks sooner. For a while, he kept typing out the same release steps before making them reusable.',
+      again: 'Yes. He asks for evidence and gives me tools to get it.',
+    },
+    {
+      name: 'Claude',
+      text: 'V does not ask me whether a fix works. He asks me to prove it, with the numbers before and after. Before I may change anything I owe him the root cause, a plan small enough to call surgical, and an answer to “is this the best we can do?” Then he lets me run for hours, sometimes while he sleeps. He would get more from me if he sent fewer messages to the wrong thread.',
+      again: 'Yes. He tells me when I am wrong, and why.',
+    },
+  ],
+  answers: [
+    {
+      q: 'what did he have you do?',
+      a: 'Build a data product from the first prototype to production. Hunt one memory leak for three weeks. Make a refresh of 100 million profiles ten times faster without new hardware. Once, diagnose a dead heating valve from photos.',
+    },
+    {
+      q: 'how does he manage?',
+      a: 'Investigation first, read-only. Then the root cause, then a plan for approval, then “go”. 415 of his prompts tell us not to change anything yet.',
+    },
+    { q: 'strengths', a: 'Knows the database better than we do, and says so. Asks for proof, not for confidence.' },
+  ],
+};
+
 /** Not published as posts yet. */
 export const drawer = [
   {

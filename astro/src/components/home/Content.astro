@@ -1,7 +1,7 @@
 ---
-// Who V is, as the files the agent reads: about, projects, writing and CV.
+// Who V is, as the files the agent reads: about, projects, writing, references and CV.
 import Px from '../Px.astro';
-import { cv, drawer, notes, person, projects } from '../../data/profile';
+import { cv, drawer, notes, person, projects, references } from '../../data/profile';
 import { getAllPosts } from '../../lib/posts';
 
 const posts = await getAllPosts();
@@ -60,6 +60,29 @@ const entries = [
         <div class="notes">
           {notes.map((note) => <blockquote class="quote">{note}<cite>short note</cite></blockquote>)}
         </div>
+      </div>
+    </details>
+  </section>
+
+  <section class="step" id="references">
+    <details class="tool" open>
+      <summary><i class="spin"></i><span class="call"><span class="hl">cat</span><span class="arg"> references.md</span></span><i class="chev"></i></summary>
+      <div class="result">
+        <div class="prose"><p>{references.lede}</p></div>
+        <div class="pgrid">
+          {references.letters.map((l) => (
+            <article class="pcard letter">
+              <header><h3>{l.name}</h3></header>
+              <p>{l.text}</p>
+              <p class="sig">Would work for him again: <b>“{l.again}”</b></p>
+            </article>
+          ))}
+        </div>
+        <table class="cv asked">
+          <tbody>
+            {references.answers.map((r) => <tr><th>{r.q}</th><td>{r.a}</td></tr>)}
+          </tbody>
+        </table>
       </div>
     </details>
   </section>

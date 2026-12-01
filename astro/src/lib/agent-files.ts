@@ -1,5 +1,5 @@
 // The small read-only filesystem the on-device agent can `cat`. Built at build time, served as /agent/files.json.
-import { contact, drawer, notes, person, projects } from '../data/profile';
+import { contact, drawer, notes, person, projects, references } from '../data/profile';
 import { getAllPosts } from './posts';
 
 /** `about` is what the model sees in the file list and what the keyword search weighs most, so it is rich in the
@@ -85,6 +85,17 @@ export async function agentFiles(): Promise<AgentFile[]> {
         ].join('\n\n'),
       };
     }),
+    {
+      path: 'references.md',
+      // No "work" or "job" here: those words must keep leading to cv.md.
+      about: 'references, testimonials, recommendation letters: what his agents Codex and Claude say about V, what he is like as a boss, how he manages, his strengths, weaknesses, what he could do better',
+      text: [
+        '# References for V, written by the AI agents that work for him',
+        ...references.letters.map((l) => `## ${l.name}\n\n${l.text}\n\nWould ${l.name} work for him again? "${l.again}"`),
+        '## Asked of both',
+        ...references.answers.map((r) => `${r.q}: ${r.a}`),
+      ].join('\n\n'),
+    },
     {
       path: 'contact.md',
       about: 'contact: how to reach, contact, hire or message V, email address, mail, GitHub, X, Twitter, LinkedIn, social links',
