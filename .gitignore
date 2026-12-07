@@ -11,5 +11,3 @@ astro/.astro/
 
 # Local artifacts
 output/
-design/site/
-design/.cloudflare/
