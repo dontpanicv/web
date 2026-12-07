@@ -10,7 +10,8 @@ import { formatDate } from '../../lib/posts';
 
 export async function getStaticPaths() {
   const posts = await getCollection('posts');
-  const filteredPosts = posts.filter((p) => p.data.status !== 'draft');
+  // Drafts get a page on the dev server only, so they can be read before publishing.
+  const filteredPosts = posts.filter((p) => p.data.status !== 'draft' || import.meta.env.DEV);
   
   // Process each post to read raw markdown
   const paths = [];

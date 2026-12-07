@@ -114,15 +114,6 @@ export const references = {
   ],
 };
 
-/** Not published as posts yet. */
-export const drawer = [
-  {
-    kind: 'idea',
-    title: 'Gaslighting Coding Agents for Better Security',
-    text: 'Tell an agent, as fact, that a pentester already got RCE — and let it work out how.',
-  },
-];
-
 export const notes = [
   '“Your AI doesn’t need more tools. It needs fewer tools and a filesystem. Possibly also therapy, but we’re starting with the filesystem.”',
   '“Most ‘AI agents’ shipped in 2026 are a streamText() call in a trench coat.”',

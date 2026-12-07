@@ -1,19 +1,18 @@
 ---
 // Who V is, as the files the agent reads: about, projects, writing, references and CV.
 import Px from '../Px.astro';
-import { cv, drawer, notes, person, projects, references } from '../../data/profile';
+import { cv, notes, person, projects, references } from '../../data/profile';
 import { getAllPosts } from '../../lib/posts';
 
 const posts = await getAllPosts();
 const day = (date: Date) => date.toISOString().slice(0, 10);
-// Published posts link to their page; drafts and ideas are listed without one.
+// Published posts link to their page; drafts are listed without one (they link on the dev server only).
 const entries = [
   ...posts.map((p) =>
     p.data.status === 'draft'
-      ? { label: 'draft', title: p.data.title, text: p.data.summary }
+      ? { label: 'draft', title: p.data.title, text: p.data.summary, href: import.meta.env.DEV ? `/posts/${p.slug}/` : undefined }
       : { label: day(p.data.date), title: p.data.title, text: p.data.summary, href: `/posts/${p.slug}/` },
   ),
-  ...drawer.map((d) => ({ label: d.kind, title: d.title, text: d.text })),
 ];
 ---
 

@@ -1,5 +1,5 @@
 // The small read-only filesystem the on-device agent can `cat`. Built at build time, served as /agent/files.json.
-import { contact, drawer, notes, person, projects, references } from '../data/profile';
+import { contact, notes, person, projects, references } from '../data/profile';
 import { getAllPosts } from './posts';
 
 /** `about` is what the model sees in the file list and what the keyword search weighs most, so it is rich in the
@@ -65,7 +65,6 @@ export async function agentFiles(): Promise<AgentFile[]> {
             ? `- (draft, not published) "${p.data.title}": ${p.data.summary ?? ''}`
             : `- ${day(p.data.date)} "${p.data.title}": ${p.data.summary ?? ''} Full text: ${SITE}/posts/${p.slug}/ (file posts/${p.slug}.md)`,
         ),
-        ...drawer.map((d) => `- (${d.kind}) "${d.title}": ${d.text}`),
         '## Short notes',
         ...notes.map((n) => `- ${n}`),
       ].join('\n'),
